@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real-Time Chat</title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+    #chat { width: 100%; max-width: 500px; margin: auto; background: white; padding: 15px; border-radius: 10px; }
+    #messages { border: 1px solid #ccc; height: 300px; overflow-y: scroll; padding: 10px; margin-bottom: 10px; }
+    input { padding: 10px; width: 75%; }
+    button { padding: 10px; }
+  </style>
+</head>
+<body>
+  <div id="chat">
+    <h2>Real-Time Chat</h2>
+    <input type="text" id="username" placeholder="Enter your name" />
+    <div id="messages"></div>
+    <input type="text" id="messageInput" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    const socket = new WebSocket('ws://localhost:8080');
+    const messages = document.getElementById('messages');
+    const usernameInput = document.getElementById('username');
+
+    socket.onmessage = function(event) {
+      const msg = document.createElement('div');
+      msg.textContent = event.data;
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+    };
+
+    function sendMessage() {
+      const msgInput = document.getElementById('messageInput');
+      const user = usernameInput.value.trim() || "Anonymous";
+      const text = msgInput.value.trim();
+      if (text) {
+        socket.send(${user}: ${text});
+        msgInput.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
